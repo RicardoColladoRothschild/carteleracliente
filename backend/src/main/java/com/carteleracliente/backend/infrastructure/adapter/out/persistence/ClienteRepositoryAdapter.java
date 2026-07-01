@@ -7,7 +7,6 @@ import com.carteleracliente.backend.infrastructure.adapter.out.persistence.entit
 import com.carteleracliente.backend.infrastructure.adapter.out.persistence.entity.DireccionJpaEntity;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
-
 import java.util.List;
 import java.util.Optional;
 
@@ -47,21 +46,25 @@ public class ClienteRepositoryAdapter implements ClienteRepositoryPort {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Optional<Cliente> buscarPorId(Long id) {
-        return clienteJpaRepository.findById(id).map(mapper::toDomain);
+        return clienteJpaRepository.findByIdWithDirecciones(id).map(mapper::toDomain);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Cliente> listarTodos() {
-        return clienteJpaRepository.findAll().stream().map(mapper::toDomain).toList();
+        return clienteJpaRepository.findAllWithDirecciones().stream().map(mapper::toDomain).toList();
     }
 
     @Override
+    @Transactional
     public void eliminarPorId(Long id) {
         clienteJpaRepository.deleteById(id);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public boolean existePorId(Long id) {
         return clienteJpaRepository.existsById(id);
     }

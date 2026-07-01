@@ -1,7 +1,5 @@
 package com.carteleracliente.backend.domain;
 
-import lombok.Data;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -9,7 +7,6 @@ import java.util.List;
 import java.util.Objects;
 import java.util.regex.Pattern;
 
-@Data
 public class Cliente {
 
     private static final Pattern EMAIL_PATTERN =
@@ -66,7 +63,6 @@ public class Cliente {
         this.direcciones.removeIf(d -> Objects.equals(d.getId(), direccionId));
     }
 
-
     public void reemplazarDirecciones(List<Direccion> nuevas) {
         this.direcciones.clear();
         if (nuevas != null) {
@@ -78,6 +74,54 @@ public class Cliente {
         this.direcciones.add(direccion);
     }
 
+    public Long getId() {
+        return id;
+    }
+
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = requireNonBlank(nombre, "nombre");
+    }
+
+    public String getApellido() {
+        return apellido;
+    }
+
+    public void setApellido(String apellido) {
+        this.apellido = requireNonBlank(apellido, "apellido");
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = requireValidEmail(email);
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public void setTelefono(String telefono) {
+        this.telefono = telefono;
+    }
+
+    public LocalDate getFechaRegistro() {
+        return fechaRegistro;
+    }
+
+    public List<Direccion> getDirecciones() {
+        return Collections.unmodifiableList(direcciones);
+    }
+
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
@@ -86,5 +130,7 @@ public class Cliente {
     }
 
     @Override
-    public int hashCode() { return Objects.hash(id); }
+    public int hashCode() {
+        return Objects.hash(id);
+    }
 }

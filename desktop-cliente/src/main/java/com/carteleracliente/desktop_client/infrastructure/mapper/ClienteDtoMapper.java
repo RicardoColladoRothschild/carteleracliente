@@ -9,25 +9,25 @@ import java.util.List;
 
 public class ClienteDtoMapper {
 
-    ClienteVista toDomain(ClienteDto dto) {
+    public ClienteVista toDomain(ClienteDto dto) {
         List<DireccionVista> direcciones = dto.direcciones() == null ? List.of() :
                 dto.direcciones()   .stream().map(this::toDomain).toList();
         return new ClienteVista(dto.id(), dto.nombre(), dto.apellido(), dto.email(),
                 dto.telefono(), dto.fechaRegistro(), direcciones);
     }
 
-    DireccionVista toDomain(DireccionDto json) {
+    public DireccionVista toDomain(DireccionDto json) {
         return new DireccionVista(json.id(), json.calle(), json.ciudad(), json.provincia(),
                 json.codigoPostal(), json.pais(), json.principal());
     }
 
-    ClienteDto toJson(ClienteVista vista) {
+    public ClienteDto toJson(ClienteVista vista) {
         List<DireccionDto> direcciones = vista.direcciones().stream().map(this::toJson).toList();
         return new ClienteDto(vista.id(), vista.nombre(), vista.apellido(), vista.email(),
                 vista.telefono(), vista.fechaRegistro(), direcciones);
     }
 
-    DireccionDto toJson(DireccionVista vista) {
+    public DireccionDto toJson(DireccionVista vista) {
         return new DireccionDto(vista.id(), vista.calle(), vista.ciudad(), vista.provincia(),
                 vista.codigoPostal(), vista.pais(), vista.principal());
     }

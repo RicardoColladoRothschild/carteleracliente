@@ -1,11 +1,6 @@
 package com.carteleracliente.backend.domain;
-
-import lombok.Data;
-
 import java.util.Objects;
 
-
-@Data
 public class Direccion {
 
     private Long id;
@@ -39,7 +34,45 @@ public class Direccion {
         return value;
     }
 
+    public Long getId() {
+        return id;
+    }
 
+    public void setId(Long id) {
+        this.id = id;
+    }
+
+    public String getCalle() {
+        return calle;
+    }
+
+    public String getCiudad() {
+        return ciudad;
+    }
+
+    public String getProvincia() {
+        return provincia;
+    }
+
+    public String getCodigoPostal() {
+        return codigoPostal;
+    }
+
+    public String getPais() {
+        return pais;
+    }
+
+    public boolean isPrincipal() {
+        return principal;
+    }
+
+    public void marcarComoPrincipal() {
+        this.principal = true;
+    }
+
+    public void desmarcarComoPrincipal() {
+        this.principal = false;
+    }
 
     @Override
     public boolean equals(Object o) {
@@ -49,5 +82,7 @@ public class Direccion {
     }
 
     @Override
-    public int hashCode() { return Objects.hash(id); }
+    public int hashCode() {
+        return Objects.hash(id);
+    }
 }
